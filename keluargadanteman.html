@@ -1,0 +1,1044 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>BIMA PLACE</title>
+  <meta name="claude:search" content="Situs BIMA PLACE bergaya liquid glass seperti antarmuka ponsel modern. Pengunjung dapat menggeser lensa kaca, berpindah bagian, dan mengisi formulir pesan contoh.">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400&display=swap" rel="stylesheet">
+  <style>
+    /* ===== Variabel warna & tema ===== */
+    :root {
+      color-scheme: light;
+      --bg: #dfe9ff;
+      --ink: #14183a;
+      --glass: rgba(255,255,255,.34);
+      --edge: rgba(255,255,255,.85);
+      --a: #2f6bff;
+      --b: #ff5fa2;
+      --c: #35d6c4;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top,0px);
+      padding-bottom: env(safe-area-inset-bottom,0px);
+    }
+
+    @media (prefers-color-scheme:dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --bg: #0c1030;
+        --ink: #eef1ff;
+        --glass: rgba(255,255,255,.09);
+        --edge: rgba(255,255,255,.35);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0c1030;
+      --ink: #eef1ff;
+      --glass: rgba(255,255,255,.09);
+      --edge: rgba(255,255,255,.35);
+    }
+
+    /* ===== Dasar halaman ===== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(90px + env(safe-area-inset-top,0px));
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Outfit,system-ui,sans-serif;
+      font-weight: 300;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ===== Latar: gumpalan warna ===== */
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      z-index: -1;
+      width: 55vmax;
+      height: 55vmax;
+      filter: blur(20px);
+      opacity: .75;
+      animation: gerak 18s ease-in-out infinite alternate;
+    }
+
+    .blob:nth-child(1) {
+      background: var(--a);
+      top: -20vmax;
+      left: -15vmax;
+    }
+
+    .blob:nth-child(2) {
+      background: var(--b);
+      top: 20vh;
+      right: -25vmax;
+      animation-delay: -6s;
+    }
+
+    .blob:nth-child(3) {
+      background: var(--c);
+      bottom: -25vmax;
+      left: 10vw;
+      animation-delay: -11s;
+    }
+
+    @keyframes gerak {
+      to {
+        transform: translate(8vw,10vh) scale(1.15);
+      }
+    }
+
+    /* ===== Efek kaca (liquid glass) ===== */
+    .kaca {
+      background: var(--glass);
+      backdrop-filter: blur(14px) saturate(180%);
+      -webkit-backdrop-filter: blur(14px) saturate(180%);
+      border: 1px solid var(--edge);
+      box-shadow: inset 0 1px 1px var(--edge),inset 0 -12px 24px rgba(255,255,255,.08),0 18px 40px rgba(20,24,80,.18);
+    }
+
+    /* ===== Navigasi ===== */
+    nav {
+      position: sticky;
+      top: calc(12px + env(safe-area-inset-top,0px));
+      z-index: 5;
+      max-width: 860px;
+      width: calc(100% - 24px);
+      margin: 12px auto;
+      padding: 8px 8px 8px 20px;
+      border-radius: 99px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    nav b {
+      font-weight: 700;
+      letter-spacing: .02em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    nav div a {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 99px;
+    }
+
+    nav div a:hover {
+      background: var(--glass);
+    }
+
+    /* ===== Konten & hero ===== */
+    main {
+      max-width: 860px;
+      margin: auto;
+      padding: 0 16px;
+    }
+
+    section {
+      padding: 56px 0;
+    }
+
+    .hero {
+      min-height: 75vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+
+    h1 {
+      font-size: clamp(3.5rem,15vw,9rem);
+      line-height: .95;
+      font-weight: 700;
+      letter-spacing: -.04em;
+    }
+
+    h2 {
+      font-size: 2rem;
+      font-weight: 500;
+      margin-bottom: 18px;
+    }
+
+    h3 {
+      font-weight: 500;
+      font-size: 1.25rem;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin: 20px 0 28px;
+      max-width: 30ch;
+    }
+
+    .tombol {
+      font: 500 1rem Outfit,system-ui,sans-serif;
+      color: var(--ink);
+      padding: 13px 28px;
+      border-radius: 99px;
+      cursor: pointer;
+      transition: transform .2s;
+    }
+
+    .tombol:hover {
+      transform: scale(1.05);
+    }
+
+    .tombol:active {
+      transform: scale(.96);
+    }
+
+    #lensa {
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      right: 4%;
+      top: 8%;
+      cursor: grab;
+      touch-action: none;
+      backdrop-filter: blur(1px) saturate(220%) brightness(1.15);
+      -webkit-backdrop-filter: blur(1px) saturate(220%) brightness(1.15);
+      border: 1px solid var(--edge);
+      box-shadow: inset 8px 8px 20px var(--edge),inset -8px -8px 24px rgba(120,160,255,.45),0 20px 35px rgba(10,10,60,.25);
+    }
+
+    /* ===== Kartu & form ===== */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+      gap: 16px;
+    }
+
+    .kartu {
+      padding: 26px;
+      border-radius: 32px;
+    }
+
+    .kartu:first-child {
+      grid-column: 1/-1;
+    }
+
+    form {
+      display: grid;
+      gap: 12px;
+      justify-items: start;
+    }
+
+    input,textarea {
+      width: 100%;
+      font: inherit;
+      color: inherit;
+      background: var(--glass);
+      border: 1px solid var(--edge);
+      border-radius: 18px;
+      padding: 12px 16px;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--a);
+      outline-offset: 2px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+    }
+
+    /* ===== Tab keluarga / teman ===== */
+    .tab {
+      display: flex;
+      gap: 6px;
+      padding: 6px;
+      border-radius: 99px;
+      margin-bottom: 28px;
+    }
+
+    .tab button {
+      flex: 1;
+      font: 500 1rem Outfit,system-ui,sans-serif;
+      color: inherit;
+      background: none;
+      border: 0;
+      border-radius: 99px;
+      padding: 12px;
+      cursor: pointer;
+    }
+
+    .tab button[aria-pressed=true] {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    #berkas {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    label:focus-within {
+      outline: 3px solid var(--a);
+    }
+
+    /* ===== Album foto ===== */
+    #galeri,.album {
+      margin: 16px 0;
+    }
+
+    .surat {
+      font-size: 1.15rem;
+    }
+
+    .album figure {
+      padding: 10px;
+      border-radius: 28px;
+    }
+
+    .album img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      border-radius: 20px;
+      display: block;
+      cursor: zoom-in;
+    }
+
+    .album figcaption {
+      padding: 10px 6px;
+    }
+
+    #galeri figure {
+      padding: 10px;
+      border-radius: 28px;
+      grid-column: auto;
+    }
+
+    #galeri img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 20px;
+      display: block;
+      cursor: zoom-in;
+    }
+
+    #galeri figcaption {
+      padding: 8px 4px;
+      overflow-wrap: anywhere;
+    }
+
+    #galeri .tombol {
+      padding: 6px 16px;
+    }
+
+    /* ===== Popup foto ===== */
+    dialog {
+      margin: auto;
+      color: var(--ink);
+      padding: 14px;
+      border-radius: 30px;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    dialog img {
+      max-width: 100%;
+      max-height: 65vh;
+      border-radius: 20px;
+    }
+
+    dialog::backdrop {
+      background: rgba(8,10,35,.6);
+    }
+
+    @media(max-width:600px) {
+      #lensa {
+        width: 96px;
+        height: 96px;
+        top: 2%;
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      * {
+        animation: none!important;
+        transition: none!important;
+        scroll-behavior: auto!important;
+      }
+    }
+
+    /* ===== Tipografi & animasi ===== */
+    h2,.kartu h3 {
+      font-family: Fraunces,Georgia,serif;
+    }
+
+    h2 {
+      line-height: 1.25;
+    }
+
+    .surat {
+      font-family: Fraunces,Georgia,serif;
+      font-style: italic;
+    }
+
+    h1 {
+      background: linear-gradient(110deg,var(--ink) 30%,var(--a),var(--b),var(--ink) 75%);
+      background-size: 250% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: kilau 9s ease-in-out infinite alternate;
+    }
+
+    @keyframes kilau {
+      to {
+        background-position: 100% 0;
+      }
+    }
+
+    .kaca {
+      position: relative;
+    }
+
+    nav.kaca {
+      position: sticky;
+    }
+
+    dialog.kaca {
+      position: fixed;
+    }
+
+    .kartu::after,figure.kaca::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(240px circle at var(--mx,20%) var(--my,0%),rgba(255,255,255,.35),transparent 70%);
+    }
+
+    .album figure {
+      transition: transform .5s cubic-bezier(.2,1.4,.4,1),box-shadow .5s;
+    }
+
+    .album figure:hover {
+      transform: translateY(-8px) rotate(-.6deg);
+      box-shadow: inset 0 1px 1px var(--edge),0 28px 50px rgba(60,40,140,.35);
+    }
+
+    .tab {
+      isolation: isolate;
+    }
+
+    .pil {
+      position: absolute;
+      z-index: -1;
+      top: 6px;
+      bottom: 6px;
+      left: 6px;
+      width: calc(50% - 9px);
+      border-radius: 99px;
+      background: linear-gradient(120deg,#2f6bff,#8b5cf6 50%,#ff5fa2);
+      box-shadow: inset 0 2px 3px rgba(255,255,255,.7),inset 0 -5px 10px rgba(30,0,90,.35),0 10px 24px rgba(139,92,246,.5);
+      transition: transform .6s cubic-bezier(.3,1.5,.5,1);
+    }
+
+    .pil::before {
+      content: "";
+      position: absolute;
+      left: 12%;
+      right: 12%;
+      top: 3px;
+      height: 38%;
+      border-radius: 99px;
+      background: linear-gradient(rgba(255,255,255,.65),transparent);
+    }
+
+    .tab[data-kanan] .pil {
+      transform: translateX(calc(100% + 6px));
+    }
+
+    .tab button[aria-pressed=true] {
+      background: none;
+      color: #fff;
+      text-shadow: 0 1px 4px rgba(30,0,90,.5);
+    }
+
+    .muncul {
+      animation: muncul .6s cubic-bezier(.2,.9,.3,1) both;
+    }
+
+    @keyframes muncul {
+      from {
+        opacity: 0;
+        transform: translateY(24px) scale(.96);
+        filter: blur(8px);
+      }
+    }
+
+    dialog[open] {
+      animation: muncul .45s both;
+    }
+
+    .album figure {
+      animation: ambang 6s ease-in-out infinite alternate;
+    }
+
+    .album figure:nth-child(3n+2) {
+      animation-duration: 7s;
+      animation-delay: -2.5s;
+    }
+
+    .album figure:nth-child(3n) {
+      animation-duration: 8s;
+      animation-delay: -5s;
+    }
+
+    @keyframes ambang {
+      from {
+        translate: 0 -7px;
+        rotate: -.8deg;
+      }
+      to {
+        translate: 0 7px;
+        rotate: .8deg;
+      }
+    }
+
+    .album figure:hover,.album figure:focus-within {
+      animation-play-state: paused;
+    }
+
+    .kata {
+      display: inline-block;
+    }
+
+    h1:has(.kata) {
+      background: none;
+      animation: none;
+    }
+
+    h1 .kata {
+      background: linear-gradient(110deg,var(--ink) 30%,var(--a),var(--b),var(--ink) 75%);
+      background-size: 250% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      animation: kilau 9s ease-in-out infinite alternate;
+    }
+
+    .blob {
+      translate: 0 var(--p,0px);
+      animation-duration: 32s;
+    }
+
+    .blob:nth-child(1) {
+      filter: blur(50px);
+      opacity: .55;
+    }
+
+    .blob:nth-child(3) {
+      filter: blur(8px);
+      opacity: .85;
+    }
+
+    .hero h1,.hero>p,#lensa {
+      translate: 0 var(--p,0px);
+    }
+
+    /* ===== Hiasan melayang ===== */
+    .hias {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .hias span {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      width: var(--u);
+      height: var(--u);
+      font-size: calc(var(--u) * .45);
+      border-radius: 50%;
+      border: 1px solid var(--edge);
+      background: var(--glass);
+      box-shadow: inset 6px 6px 14px var(--edge),inset -6px -6px 16px rgba(139,92,246,.35),0 12px 24px rgba(20,24,80,.2);
+      animation: apung var(--t) ease-in-out infinite alternate;
+    }
+
+    @keyframes apung {
+      from {
+        translate: -10px -30px;
+        rotate: -10deg;
+      }
+      to {
+        translate: 10px 30px;
+        rotate: 10deg;
+      }
+    }
+
+    @media(max-width:1100px) {
+      .hias span {
+        scale: .6;
+        opacity: .45;
+      }
+    }
+
+    /* ===== Voting ===== */
+    .suara {
+      display: grid;
+      gap: 14px;
+      justify-items: center;
+      text-align: center;
+    }
+
+    .suara output {
+      font-size: 3rem;
+      font-weight: 700;
+    }
+
+    .suara input {
+      width: 100%;
+      padding: 0;
+      border: 0;
+      accent-color: #8b5cf6;
+      height: 32px;
+    }
+
+    .tombol:disabled {
+      opacity: .5;
+      cursor: default;
+    }
+  </style>
+</head>
+<body>
+  <div class="blob"></div>
+  <div class="blob"></div>
+  <div class="blob"></div>
+  <div class="hias" aria-hidden="true"></div>
+
+  <nav class="kaca">
+    <b>BIMA PLACE</b>
+    <div>
+      <a href="#beranda">Beranda</a>
+      <a href="#layanan">Pesan</a>
+      <a href="#kenangan">Kenangan</a>
+      <a href="#voting">Voting</a>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- ===== BERANDA ===== -->
+    <section class="hero" id="beranda">
+      <h1>BIMA<br>PLACE</h1>
+      <p>Satu tempat untuk berkumpul, berkarya, dan bersantai.</p>
+      <a class="tombol kaca" href="#layanan">Baca pesannya</a>
+      <div id="lensa" title="Geser saya" aria-hidden="true"></div>
+    </section>
+
+    <!-- ===== LAYANAN ===== -->
+    <section id="layanan">
+      <h2>Untuk hati yang sedang rindu</h2>
+      <div class="grid">
+        <article class="kartu kaca">
+          <h3>Waktu tidak menunggu</h3>
+          <p>Hari yang kamu anggap biasa hari ini, mungkin suatu saat ingin kamu ulang walau hanya sekali. Jadi hadirlah sepenuhnya, selagi orang-orangnya masih ada di dekatmu.</p>
+        </article>
+        <article class="kartu kaca">
+          <h3>Untuk orang tua</h3>
+          <p>Mereka diam-diam menahan lelah agar kita bisa tersenyum. Ucapkan terima kasih sekarang, jangan menunggu nanti.</p>
+        </article>
+        <article class="kartu kaca">
+          <h3>Untuk teman seperjuangan</h3>
+          <p>Jalan kita boleh berbeda. Tetaplah melangkah, dan semoga saat bertemu lagi, kita masih bisa tertawa seperti dulu.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== KENANGAN ===== -->
+    <section id="kenangan">
+      <h2>Kenangan foto</h2>
+      <div class="tab kaca">
+        <span class="pil" aria-hidden="true"></span>
+        <button type="button" data-p="keluarga" aria-pressed="true">Bersama keluarga</button>
+        <button type="button" data-p="teman" aria-pressed="false">Bersama teman</button>
+      </div>
+      <div id="keluarga">
+        <h2>Lebaran 2026 bersama keluarga</h2>
+        <p class="surat">Ketupat akan habis, baju baru akan pudar, tapi duduk bersama di hari raya tidak tergantikan. Selagi masih bisa pulang dan memanggil mereka, peluklah lebih lama.</p>
+        <div class="grid album">
+          <figure class="kaca">
+            <img src="foto/l1.jpg" alt="Lebaran 2026, foto 1" loading="lazy" tabindex="0">
+            <figcaption>Seragam marun, satu keluarga. Semoga Lebaran berikutnya formasi ini tetap lengkap.</figcaption>
+          </figure>
+          <figure class="kaca">
+            <img src="foto/l2.jpg" alt="Lebaran 2026, foto 2" loading="lazy" tabindex="0">
+            <figcaption>Rumah terasa paling hangat ketika semua orang pulang.</figcaption>
+          </figure>
+          <figure class="kaca">
+            <img src="foto/l3.jpg" alt="Lebaran 2026, foto 3" loading="lazy" tabindex="0">
+            <figcaption>Mohon maaf lahir dan batin, untuk kata yang melukai dan peluk yang tertunda.</figcaption>
+          </figure>
+          <figure class="kaca">
+            <img src="foto/l4.jpg" alt="Lebaran 2026, foto 4" loading="lazy" tabindex="0">
+            <figcaption>Satu rangkulan, untuk sayang yang sering lupa diucapkan.</figcaption>
+          </figure>
+          <figure class="kaca">
+            <img src="foto/l5.jpg" alt="Lebaran 2026, foto 5" loading="lazy" tabindex="0">
+            <figcaption>Bercanda dulu. Kelak tingkah inilah yang paling dirindukan.</figcaption>
+          </figure>
+          <figure class="kaca">
+            <img src="foto/l6.jpg" alt="Lebaran 2026, foto 6" loading="lazy" tabindex="0">
+            <figcaption>Gaya boleh seadanya, bahagianya sungguhan.</figcaption>
+          </figure>
+          <figure class="kaca">
+            <img src="foto/l7.jpg" alt="Lebaran 2026, foto 7" loading="lazy" tabindex="0">
+            <figcaption>Senyum di hari raya, disimpan untuk hari-hari ketika rindu rumah.</figcaption>
+          </figure>
+          <figure class="kaca">
+            <img src="foto/l8.jpg" alt="Lebaran 2026, foto 8" loading="lazy" tabindex="0">
+            <figcaption>Menoleh sebentar, waktu sudah berjalan jauh.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div id="teman" hidden>
+        <h2>Cerita bersama teman</h2>
+        <p class="surat">Kelak kita akan sibuk mengejar mimpi masing-masing. Kejarlah sungguh-sungguh, tapi jangan lupa menyapa mereka yang pernah menemani saat kamu belum jadi siapa-siapa.</p>
+        <div class="grid album">
+          <figure class="kaca">
+            <img src="foto/t1.jpg" alt="Bersama teman, foto 1" loading="lazy" tabindex="0">
+            <figcaption>Ransel di punggung, mimpi di depan. Melangkahlah, meski pelan.</figcaption>
+          </figure>
+          <figure class="kaca">
+            <img src="foto/t2.jpg" alt="Bersama teman, foto 2" loading="lazy" tabindex="0">
+            <figcaption>Meja ini akan dibereskan, tapi tawanya tetap tinggal. Hargai yang mau duduk bersamamu.</figcaption>
+          </figure>
+          <figure class="kaca">
+            <img src="foto/t3.jpg" alt="Bersama teman, foto 3" loading="lazy" tabindex="0">
+            <figcaption>Wajah penuh warna, seperti hidup. Berani mencoba, tak perlu takut terlihat beda.</figcaption>
+          </figure>
+          <figure class="kaca">
+            <img src="foto/t4.jpg" alt="Bersama teman, foto 4" loading="lazy" tabindex="0">
+            <figcaption>Teman baik tidak selalu banyak bicara. Cukup mau berjalan di sampingmu.</figcaption>
+          </figure>
+          <figure class="kaca">
+            <img src="foto/t5.jpg" alt="Bersama teman, foto 5" loading="lazy" tabindex="0">
+            <figcaption>Malam biasa bisa jadi cerita istimewa, asal dijalani bersama.</figcaption>
+          </figure>
+          <figure class="kaca">
+            <img src="foto/t6.jpg" alt="Bersama teman, foto 6" loading="lazy" tabindex="0">
+            <figcaption>Kalau hari ini terasa berat, tidak apa berhenti sebentar. Perjalananmu masih panjang dan layak diteruskan.</figcaption>
+          </figure>
+          <figure class="kaca">
+            <img src="foto/t7.jpg" alt="Bersama teman, foto 7" loading="lazy" tabindex="0">
+            <figcaption>Fotonya boleh buram, tawanya tetap jelas di ingatan. Malam seperti ini tidak bisa diulang persis.</figcaption>
+          </figure>
+        </div>
+        <h2>Masa sekolah</h2>
+        <p class="surat">Suatu hari nanti seragam ini akan terlipat di lemari, bangku kita diisi orang lain, dan grup chat perlahan sepi. Kalau hari itu datang, lihatlah foto-foto ini lagi. Kita pernah sedekat ini. Terima kasih sudah ada di masa yang tidak akan pernah kembali.</p>
+        <div class="grid album">
+          <figure class="kaca">
+            <img src="foto/1.jpg" alt="Foto kenangan 1" loading="lazy" tabindex="0">
+            <figcaption>Berdiri rapi, tersenyum. Kita belum sadar, hari biasa seperti ini yang paling akan dirindukan.</figcaption>
+          </figure>
+          <figure class="kaca">
+            <img src="foto/2.jpg" alt="Foto kenangan 2" loading="lazy" tabindex="0">
+            <figcaption>Satu hormat untuk hari-hari yang tidak bisa diulang.</figcaption>
+          </figure>
+          <figure class="kaca">
+            <img src="foto/3.jpg" alt="Foto kenangan 3" loading="lazy" tabindex="0">
+            <figcaption>Sedikit cinta dari kami, sebelum jalan kita berbeda.</figcaption>
+          </figure>
+          <figure class="kaca">
+            <img src="foto/4.jpg" alt="Foto kenangan 4" loading="lazy" tabindex="0">
+            <figcaption>Hari ini masih bisa berkumpul. Nanti, mencari waktu yang sama saja mungkin susah.</figcaption>
+          </figure>
+          <figure class="kaca">
+            <img src="foto/5.jpg" alt="Foto kenangan 5" loading="lazy" tabindex="0">
+            <figcaption>Obrolan yang dulu terasa sepele, kelak jadi suara yang ingin didengar lagi.</figcaption>
+          </figure>
+          <figure class="kaca">
+            <img src="foto/6.jpg" alt="Foto kenangan 6" loading="lazy" tabindex="0">
+            <figcaption>Tetaplah konyol. Tawa inilah yang akan membuat kita tersenyum sambil menahan air mata.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <dialog id="besar" class="kaca">
+        <img alt="">
+        <p></p>
+        <form method="dialog"><button class="tombol kaca">Tutup</button>
+        </form>
+      </dialog>
+    </section>
+
+    <!-- ===== VOTING ===== -->
+    <section id="voting">
+      <h2>Seberapa suka kamu dengan website ini?</h2>
+      <div class="kartu kaca suara">
+        <output id="angka">😍 80%</output>
+        <input id="geser" type="range" min="0" max="100" step="5" value="80" aria-label="Persentase suka">
+        <button type="button" class="tombol kaca" id="kirim" disabled>Kirim suara</button>
+        <p id="hasil" role="status">Memuat hasil voting…</p>
+        <small>Satu akun satu suara, bisa diubah kapan saja. Pemilik website bisa mengetahui siapa yang memberi suara.</small>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 BIMA PLACE</footer>
+
+  <!-- ===== Library ===== -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <script>
+    // ===== Hiasan melayang =====
+    const hiasan = document.querySelector('.hias');
+    const daftarIkon = ['📸', '🤍', '✨', '🌙', '', '⭐', '🎓', '', '🫶', '🌸', '✨', '🤍', '', '📸'];
+
+    daftarIkon.forEach((ikon, i) => {
+      const gelembung = document.createElement('span');
+      const ukuran = ikon ? 48 + (i * 17) % 40 : 22 + (i * 7) % 20;
+      const sisi = i % 2 ? 'right' : 'left';
+
+      gelembung.textContent = ikon;
+      gelembung.style.cssText = `
+        --u: ${ukuran}px;
+        --t: ${5 + i % 5}s;
+        top: ${6 + Math.floor(i / 2) * 13}%;
+        ${sisi}: ${2 + (i * 5) % 11}%;
+        animation-delay: -${i * 1.3}s;
+      `;
+      hiasan.append(gelembung);
+    });
+
+    // ===== Lensa kaca yang bisa digeser =====
+    const lensa = document.getElementById('lensa');
+    let awalGeser = null;
+    let posisiX = 0;
+    let posisiY = 0;
+
+    lensa.onpointerdown = (e) => {
+      awalGeser = [e.clientX - posisiX, e.clientY - posisiY];
+      lensa.setPointerCapture(e.pointerId);
+    };
+
+    lensa.onpointermove = (e) => {
+      if (!awalGeser) return;
+      posisiX = e.clientX - awalGeser[0];
+      posisiY = e.clientY - awalGeser[1];
+      lensa.style.transform = `translate(${posisiX}px, ${posisiY}px)`;
+    };
+
+    lensa.onpointerup = lensa.onpointercancel = () => {
+      awalGeser = null;
+    };
+
+    // ===== Popup foto =====
+    const $ = (id) => document.getElementById(id);
+
+    document.querySelectorAll('.album figure').forEach((bingkai) => {
+      const foto = bingkai.querySelector('img');
+
+      foto.onclick = () => {
+        const popup = $('besar');
+        popup.querySelector('img').src = foto.src;
+        popup.querySelector('p').textContent = bingkai.querySelector('figcaption').textContent;
+        popup.showModal();
+      };
+
+      foto.onkeydown = (e) => {
+        if (e.key === 'Enter') foto.click();
+      };
+    });
+
+    // ===== Tab keluarga / teman =====
+    const semuaTab = document.querySelectorAll('.tab button');
+    const kurangiGerak = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+    semuaTab.forEach((tab, i) => {
+      tab.onclick = () => {
+        if (tab.getAttribute('aria-pressed') === 'true') return;
+
+        semuaTab.forEach((lain) => {
+          const panel = $(lain.dataset.p);
+          lain.setAttribute('aria-pressed', lain === tab);
+          panel.hidden = lain !== tab;
+          panel.classList.toggle('muncul', lain === tab);
+        });
+        tab.parentNode.toggleAttribute('data-kanan', i === 1);
+
+        if (!kurangiGerak) {
+          tab.parentNode.querySelector('.pil').animate(
+            [{ scale: '1 1' }, { scale: '1.25 .8' }, { scale: '.95 1.06' }, { scale: '1 1' }],
+            { duration: 600 }
+          );
+        }
+      };
+    });
+
+    // ===== Kilau kaca mengikuti kursor =====
+    document.querySelectorAll('.kartu, figure.kaca').forEach((kartu) => {
+      kartu.onpointermove = (e) => {
+        const kotak = kartu.getBoundingClientRect();
+        kartu.style.setProperty('--mx', e.clientX - kotak.left + 'px');
+        kartu.style.setProperty('--my', e.clientY - kotak.top + 'px');
+      };
+    });
+
+    // ===== Animasi scroll (GSAP) =====
+    if (window.gsap && window.ScrollTrigger && !kurangiGerak) {
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Pecah judul jadi per kata, lalu munculkan satu per satu
+      const bungkusKata = (kata) => {
+        if (!kata.trim()) return document.createTextNode(kata);
+        const span = document.createElement('span');
+        span.className = 'kata';
+        span.textContent = kata;
+        return span;
+      };
+
+      document.querySelectorAll('h1, h2').forEach((judul) => {
+        [...judul.childNodes].forEach((node) => {
+          if (node.nodeType !== 3) return; // hanya node teks
+          const potongan = node.textContent.split(/(\s+)/).filter(Boolean);
+          node.replaceWith(...potongan.map(bungkusKata));
+        });
+
+        gsap.from(judul.querySelectorAll('.kata'), {
+          opacity: 0,
+          y: 40,
+          rotation: 4,
+          duration: 0.7,
+          ease: 'back.out(1.7)',
+          stagger: 0.14,
+          scrollTrigger: {
+            trigger: judul,
+            start: 'top 88%',
+            toggleActions: 'play none none reset',
+          },
+        });
+      });
+
+      semuaTab.forEach((tab) => tab.addEventListener('click', () => ScrollTrigger.refresh()));
+
+      // Efek parallax
+      const parallax = (target, jarak, pemicu) =>
+        gsap.fromTo(target, { '--p': '0px' }, {
+          '--p': jarak + 'px',
+          ease: 'none',
+          scrollTrigger: { scrub: 1.2, ...pemicu },
+        });
+
+      document.querySelectorAll('.blob').forEach((blob, i) => {
+        parallax(blob, [-70, -180, -340][i], { start: 0, end: 'max' });
+      });
+
+      const areaHero = { trigger: '.hero', start: 'top top', end: 'bottom top' };
+      parallax('.hero h1', 110, areaHero);
+      parallax('.hero>p', 60, areaHero);
+      parallax('#lensa', -140, areaHero);
+
+      addEventListener('load', () => ScrollTrigger.refresh());
+    }
+  </script>
+
+  <script>
+    // ===== Voting =====
+    (async () => {
+      const el = (id) => document.getElementById(id);
+      const geser = el('geser');
+      const kirim = el('kirim');
+      const hasil = el('hasil');
+      let disentuh = false;
+
+      const emoji = (nilai) =>
+        nilai < 25 ? '😢' :
+        nilai < 50 ? '🙂' :
+        nilai < 75 ? '😊' :
+        nilai < 95 ? '😍' : '🤩';
+
+      const tulisAngka = () => {
+        el('angka').textContent = emoji(+geser.value) + ' ' + geser.value + '%';
+      };
+
+      geser.oninput = () => {
+        disentuh = true;
+        tulisAngka();
+      };
+
+      const nonaktif = () => {
+        hasil.textContent = 'Voting belum bisa dipakai di tampilan ini. Coba buka dengan akun Claude.';
+      };
+
+      try {
+        const db = await window.claude?.use('db');
+        const user = await window.claude?.use('user');
+        const id = user && await user.id();
+        if (!db || !id) return nonaktif();
+
+        const suaraSaya = db.doc('votes/' + id);
+
+        db.collection('votes').onSnapshot(
+          (snapshot) => {
+            const nilai = snapshot.docs
+              .map((d) => d.data().persen)
+              .filter((n) => typeof n === 'number' && n >= 0 && n <= 100);
+            const total = nilai.reduce((a, b) => a + b, 0);
+
+            hasil.textContent = nilai.length
+              ? 'Rata-rata ' + Math.round(total / nilai.length) + '% dari ' + nilai.length + ' suara'
+              : 'Belum ada suara. Jadilah yang pertama!';
+
+            const punyaSaya = snapshot.docs.find((d) => d.id === id);
+            if (punyaSaya && !disentuh) {
+              geser.value = punyaSaya.data().persen;
+              tulisAngka();
+            }
+          },
+          () => {
+            hasil.textContent = 'Hasil voting gagal dimuat.';
+          }
+        );
+
+        kirim.disabled = false;
+        kirim.onclick = async () => {
+          kirim.disabled = true;
+          try {
+            await suaraSaya.set({ persen: +geser.value });
+            kirim.textContent = 'Terkirim 💜';
+          } catch (err) {
+            kirim.textContent = 'Gagal, coba lagi';
+          }
+          kirim.disabled = false;
+        };
+      } catch (err) {
+        nonaktif();
+      }
+    })();
+  </script>
+</body>
+</html>
